@@ -2,7 +2,7 @@
 
 **Automated sponsorship document processing | Jira Service Management**
 
-A sanitized portfolio case study by Mir Saadullah Khan, Mechatronics Engineering, Toronto Metropolitan University. The original project addressed repetitive sponsorship document preparation in an existing enterprise service-management workflow. November 2026 stakeholder meeting notes reported a reduction in PDF generation turnaround from days to seconds (not the overall financial approval or payment process).
+The original project addressed repetitive sponsorship document preparation in an existing enterprise service-management workflow. November 2026 stakeholder meeting notes reported a reduction in PDF generation turnaround from days to seconds (not the overall financial approval or payment process).
 
 This repository is a **recreated demonstration**, not an export of the original university deployment. All examples use fictional data and neutral field identifiers. The local demo does not contact Jira, CraftMyPDF, Google Drive or Slack. The code and tests illustrate the design principles; they are not original production code or evidence of original production test coverage.
 
