@@ -1,0 +1,16 @@
+{
+  "requestId": "DEMO-001",
+  "template_id": "DEMO_TEMPLATE",
+  "data": {
+    "company": "Example Sponsor Inc.",
+    "contactName": "Example Representative",
+    "contactEmail": "sponsor@example.com",
+    "phone": "+1 555 0100",
+    "address": "123 Example Street, Toronto, ON",
+    "amount": "2500.00",
+    "activityCode": "DEMO-ACTIVITY",
+    "groupEmail": "group@example.com",
+    "level": "Gold",
+    "group": "Example Engineering Design Team"
+  }
+}

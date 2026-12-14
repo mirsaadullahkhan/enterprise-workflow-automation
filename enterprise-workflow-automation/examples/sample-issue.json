@@ -1,0 +1,15 @@
+{
+  "key": "DEMO-001",
+  "fields": {
+    "demo_company": "Example Sponsor Inc.",
+    "demo_contact": "Example Representative",
+    "demo_email": "sponsor@example.com",
+    "demo_phone": "+1 555 0100",
+    "demo_address": "123 Example Street, Toronto, ON",
+    "demo_amount": "2500.00",
+    "demo_activity": "DEMO-ACTIVITY",
+    "demo_group_email": "group@example.com",
+    "demo_level": {"value": "Gold"},
+    "demo_group": {"value": "Example Engineering Design Team"}
+  }
+}

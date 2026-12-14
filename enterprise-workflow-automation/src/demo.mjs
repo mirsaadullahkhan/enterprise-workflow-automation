@@ -1,0 +1,14 @@
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { mapIssue, renderDemoPdf } from './workflow.mjs';
+const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const issue = JSON.parse(await readFile(join(root, 'examples/sample-issue.json'), 'utf8'));
+const payload = mapIssue(issue);
+const out = join(root, 'output');
+await mkdir(join(out, 'archive'), { recursive: true });
+const pdf = `${payload.requestId}-sponsorship.pdf`;
+await writeFile(join(out, 'archive', pdf), renderDemoPdf(payload));
+await writeFile(join(out, 'payload.json'), JSON.stringify(payload, null, 2) + '\n');
+await writeFile(join(out, 'notification-preview.json'), JSON.stringify({ simulated: true, requestId: payload.requestId, text: `Demo document generated: ${pdf}`, localPath: `archive/${pdf}` }, null, 2) + '\n');
+console.log(`Offline demonstration complete: output/archive/${pdf}`);

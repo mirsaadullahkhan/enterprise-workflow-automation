@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { mapIssue, renderDemoPdf } from '../src/workflow.mjs';
+const fixture = () => JSON.parse(readFileSync(new URL('../examples/sample-issue.json', import.meta.url)));
+test('maps all ten fields and normalizes selections', () => {const p = mapIssue(fixture()); assert.equal(Object.keys(p.data).length,10); assert.equal(p.data.level,'Gold'); assert.equal(p.data.amount,'2500.00');});
+test('rejects missing required field', () => {const i=fixture();delete i.fields.demo_company;assert.throws(()=>mapIssue(i),/Missing required field/);});
+test('rejects malformed emails', () => {const i=fixture();i.fields.demo_email='bad';assert.throws(()=>mapIssue(i),/Invalid email/);});
+test('rejects invalid amounts', () => {for(const v of ['0','-1','1.999','abc','1e4']) {const i=fixture();i.fields.demo_amount=v;assert.throws(()=>mapIssue(i),/Invalid amount/);}});
+test('normalizes cents without floating-point rounding', () => {const i=fixture();i.fields.demo_amount='12.5';assert.equal(mapIssue(i).data.amount,'12.50');});
+test('produces a PDF and correct xref offset', () => {const p=renderDemoPdf(mapIssue(fixture())).toString('ascii');assert.ok(p.startsWith('%PDF-1.4'));const x=Number(p.match(/startxref\n(\d+)/)[1]);assert.equal(p.slice(x,x+4),'xref');});
+test('escapes PDF parentheses and backslashes', () => {const i=fixture();i.fields.demo_company='Example (Demo) \\ Co';const p=renderDemoPdf(mapIssue(i)).toString('ascii');assert.ok(p.includes('Example \\(Demo\\) \\\\ Co'));});
